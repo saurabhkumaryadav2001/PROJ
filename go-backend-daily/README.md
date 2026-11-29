@@ -22,6 +22,7 @@ Sequential daily curriculum from fundamentals to production backend.
 - **Day 18: Authentication & Authorization — PBKDF2 password hashing, HS256 JWT access tokens, opaque refresh-token rotation, Bearer middleware and RBAC** ([lesson](day-18/README.md), [auth core](day-18/authapi/core.go), [HTTP API](day-18/authapi/api.go), [tests](day-18/authapi/auth_test.go), [PostgreSQL schema](day-18/migrations/001_auth_tables.sql))
 - **Day 19: PostgreSQL-backed authentication — `database/sql`, pgx, connection pooling, parameterized SQL, unique-email constraints, transactions, `SELECT FOR UPDATE`, refresh-token rotation and replay detection** ([lesson](day-19/README.md), [PostgreSQL repository excerpt](day-19/authapi/postgres_store.go), [migration](day-19/migrations/001_auth_tables.sql); complete modular project and tests are attached with the lesson)
 - **Day 20: Database migrations, integration testing and production hardening — immutable versioned SQL, embedded migrations, migration ledger, SHA-256 drift detection, PostgreSQL advisory locks, transactional application, unit/integration tests and expand-and-contract deployment** ([lesson](day-20/README.md), [migration runner](day-20/migrationapi/migrations.go), [database pool](day-20/migrationapi/db.go), [tests](day-20/migrationapi/migrations_test.go), [PostgreSQL integration test](day-20/migrationapi/postgres_integration_test.go), [SQL migrations](day-20/migrationapi/migrations/))
+- **Day 21: Redis caching in Go — cache-aside, TTL, cache invalidation, singleflight stampede protection, RESP2, Redis Lua fixed-window rate limiting and cache observability** ([lesson](day-21/README.md), [API](day-21/cacheapi/main.go), [cache service](day-21/cacheapi/cache.go), [Redis RESP client](day-21/cacheapi/redis_resp.go), [repository](day-21/cacheapi/repository.go), [tests](day-21/cacheapi/cache_test.go), [Redis integration test](day-21/cacheapi/redis_integration_test.go), [Compose](day-21/compose.yaml))
 
 ## Day 17 quick start
 
@@ -195,4 +196,31 @@ Optional PostgreSQL integration test (TEST_DATABASE_URL must point to a disposab
 
 ~~~bash
 go test -tags="integration pgx" ./day-20/migrationapi -run TestPostgresMigrationRunnerIsIdempotentAndDetectsDrift -count=1 -v
+~~~
+
+
+## Day 21 quick start
+
+Start Redis with Compose:
+
+~~~bash
+docker compose -f day-21/compose.yaml up -d
+~~~
+
+From the module root, run the tests and API:
+
+~~~bash
+go test ./day-21/cacheapi
+go test -race ./day-21/cacheapi
+go vet ./day-21/cacheapi
+go test -cover ./day-21/cacheapi
+REDIS_ADDR=127.0.0.1:6379 go run ./day-21/cacheapi
+~~~
+
+Try `GET /products/1001` twice to observe cache-aside, then `PUT /products/1001` to update the source repository and invalidate the key. The sample repository is in memory; Redis is a cache, not the source of truth. The custom RESP2 client is for learning; use a maintained pooled Redis client in production.
+
+Optional real Redis integration test (use a disposable Redis instance):
+
+~~~bash
+REDIS_ADDR=127.0.0.1:6379 go test -tags=integration ./day-21/cacheapi -run TestRedisIntegration -count=1 -v
 ~~~
