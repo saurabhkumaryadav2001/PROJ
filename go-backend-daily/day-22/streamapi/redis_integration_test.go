@@ -22,7 +22,7 @@ func TestRedisStreamsIntegration(t *testing.T) {
 		"test-group", "go-backend:day22:dlq:test")
 	if err := store.Ping(ctx); err != nil { t.Skipf("Redis is not available: %v", err) }
 	if err := store.EnsureGroup(ctx); err != nil { t.Fatal(err) }
-	job := Job{ID: "integration-job", Type: "test", Payload: {"ok":true}}
+	job := Job{ID: "integration-job", Type: "test", Payload: `{"ok":true}`}
 	if _, err := store.Enqueue(ctx, job); err != nil { t.Fatal(err) }
 	entries, err := store.ReadGroup(ctx, "integration-consumer", 1, time.Second)
 	if err != nil { t.Fatal(err) }
