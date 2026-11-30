@@ -44,7 +44,7 @@ func testWorker(store *fakeStore, handler JobHandler) *Worker {
 }
 func validEntry() StreamEntry {
 	return StreamEntry{ID: "1710000000000-0", Fields: map[string]string{
-		"job_id": "job-1", "type": "email", "payload": {"to":"dev@example.com"},
+		"job_id": "job-1", "type": "email", "payload": `{"to":"dev@example.com"}`,
 	}}
 }
 
