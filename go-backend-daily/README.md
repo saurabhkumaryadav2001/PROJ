@@ -24,6 +24,8 @@ Sequential daily curriculum from fundamentals to production backend.
 - **Day 20: Database migrations, integration testing and production hardening — immutable versioned SQL, embedded migrations, migration ledger, SHA-256 drift detection, PostgreSQL advisory locks, transactional application, unit/integration tests and expand-and-contract deployment** ([lesson](day-20/README.md), [migration runner](day-20/migrationapi/migrations.go), [database pool](day-20/migrationapi/db.go), [tests](day-20/migrationapi/migrations_test.go), [PostgreSQL integration test](day-20/migrationapi/postgres_integration_test.go), [SQL migrations](day-20/migrationapi/migrations/))
 - **Day 21: Redis caching in Go — cache-aside, TTL, cache invalidation, singleflight stampede protection, RESP2, Redis Lua fixed-window rate limiting and cache observability** ([lesson](day-21/README.md), [API](day-21/cacheapi/main.go), [cache service](day-21/cacheapi/cache.go), [Redis RESP client](day-21/cacheapi/redis_resp.go), [repository](day-21/cacheapi/repository.go), [tests](day-21/cacheapi/cache_test.go), [Redis integration test](day-21/cacheapi/redis_integration_test.go), [Compose](day-21/compose.yaml))
 
+- **Day 22: Redis Streams and reliable background jobs — producers, consumer groups, XREADGROUP, PEL, XACK, XAUTOCLAIM recovery, at-least-once delivery, bounded retries, dead-letter streams and idempotent handlers** ([lesson](day-22/README.md), [producer API](day-22/streamapi/main.go), [RESP2 client](day-22/streamapi/redis.go), [stream repository](day-22/streamapi/stream.go), [worker](day-22/streamapi/worker.go), [tests](day-22/streamapi/worker_test.go), [Redis integration test](day-22/streamapi/redis_integration_test.go), [Compose](day-22/compose.yaml))
+
 ## Day 17 quick start
 
 The API uses only the Go standard library:
@@ -224,3 +226,26 @@ Optional real Redis integration test (use a disposable Redis instance):
 ~~~bash
 REDIS_ADDR=127.0.0.1:6379 go test -tags=integration ./day-21/cacheapi -run TestRedisIntegration -count=1 -v
 ~~~
+
+
+## Day 22 quick start
+
+Start Redis and run the tests from the module root:
+
+    docker compose -f day-22/compose.yaml up -d
+    go test ./day-22/streamapi
+    go test -race ./day-22/streamapi
+    go vet ./day-22/streamapi
+
+Start the producer API and a worker in separate terminals:
+
+    REDIS_ADDR=127.0.0.1:6379 go run ./day-22/streamapi api
+    REDIS_ADDR=127.0.0.1:6379 CONSUMER_NAME=worker-1 go run ./day-22/streamapi worker
+
+Enqueue a job:
+
+    curl -X POST http://localhost:8080/jobs -H "Content-Type: application/json" -d '{"type":"email","payload":{"to":"user@example.com"}}'
+
+The optional Redis integration test requires a disposable Redis instance:
+
+    REDIS_ADDR=127.0.0.1:6379 go test -tags=integration ./day-22/streamapi -run TestRedisStreamsIntegration -count=1 -v
