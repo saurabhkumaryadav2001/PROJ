@@ -249,3 +249,4 @@ Enqueue a job:
 The optional Redis integration test requires a disposable Redis instance:
 
     REDIS_ADDR=127.0.0.1:6379 go test -tags=integration ./day-22/streamapi -run TestRedisStreamsIntegration -count=1 -v
+- **Day 26: Idempotent Kafka consumer with SQL Server Inbox — stable EventId deduplication, unique constraints, atomic inbox/business transactions, safe offset commits and redelivery recovery** ([lesson](day-26/inboxconsumer/README.md), [consumer](day-26/inboxconsumer/main.go), [SQL schema](day-26/inboxconsumer/sql/schema.sql))
