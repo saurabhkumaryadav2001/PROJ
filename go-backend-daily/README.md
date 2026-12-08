@@ -250,3 +250,5 @@ The optional Redis integration test requires a disposable Redis instance:
 
     REDIS_ADDR=127.0.0.1:6379 go test -tags=integration ./day-22/streamapi -run TestRedisStreamsIntegration -count=1 -v
 - **Day 26: Idempotent Kafka consumer with SQL Server Inbox — stable EventId deduplication, unique constraints, atomic inbox/business transactions, safe offset commits and redelivery recovery** ([lesson](day-26/inboxconsumer/README.md), [consumer](day-26/inboxconsumer/main.go), [SQL schema](day-26/inboxconsumer/sql/schema.sql))
+
+- **Day 27: Reliable event-driven microservices — transactional Outbox + Inbox together, relay crash window, duplicate publication, idempotent consumer effects and end-to-end failure recovery** ([lesson and runnable demo](day-27/eventflow/README.md), [pipeline](day-27/eventflow/pipeline.go), [tests](day-27/eventflow/pipeline_test.go))
