@@ -252,3 +252,5 @@ The optional Redis integration test requires a disposable Redis instance:
 - **Day 26: Idempotent Kafka consumer with SQL Server Inbox — stable EventId deduplication, unique constraints, atomic inbox/business transactions, safe offset commits and redelivery recovery** ([lesson](day-26/inboxconsumer/README.md), [consumer](day-26/inboxconsumer/main.go), [SQL schema](day-26/inboxconsumer/sql/schema.sql))
 
 - **Day 27: Reliable event-driven microservices — transactional Outbox + Inbox together, relay crash window, duplicate publication, idempotent consumer effects and end-to-end failure recovery** ([lesson and runnable demo](day-27/eventflow/README.md), [pipeline](day-27/eventflow/pipeline.go), [tests](day-27/eventflow/pipeline_test.go))
+
+- **Day 28: Saga Pattern — distributed workflows, orchestration vs choreography, compensating transactions, reverse-order rollback, idempotency, durable recovery and manual-intervention states** ([lesson and runnable Go project](day-28/saga/README.md), [orchestrator](day-28/saga/main.go), [tests](day-28/saga/main_test.go))
